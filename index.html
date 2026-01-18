@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RHospital Pro | Gestion des Ressources Humaines</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-hospital-alt"></i>
+                <h1>RHospital<span>Pro</span></h1>
+                <p class="subtitle">Gestion RH médicale</p>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Tableau de bord</span>
+                </div>
+                
+                <!-- Utilitaires -->
+                <div class="menu-divider">
+                    <span>UTILITAIRES</span>
+                </div>
+                
+                <div class="nav-item" onclick="addDemoEmployees()">
+                    <i class="fas fa-vial"></i>
+                    <span>Données démo</span>
+                </div>
+                
+                
+                <div class="nav-item" onclick="clearAllData()">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>Effacer données</span>
+                </div>
+               
+            </nav>
+            
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="user-info">
+                    <h3>Mr Alain Basile</h3>
+                    <p>Respomsable</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content - Tableau de bord seulement -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <h2>Tableau de Bord RH</h2>
+                    <p>Gérez vos employés, horaires et congés en temps réel</p>
+                </div>
+                <div class="header-right">
+                    <div class="date-display">
+                        <i class="fas fa-calendar-day"></i>
+                        <span id="current-date"></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #e3f2fd;">
+                        <i class="fas fa-user-injured" style="color: #1976d2;"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-employees">0</h3>
+                        <p>Employés total</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #e8f5e9;">
+                        <i class="fas fa-calendar-check" style="color: #388e3c;"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="working-today">0</h3>
+                        <p>En service aujourd'hui</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fff3e0;">
+                        <i class="fas fa-umbrella-beach" style="color: #f57c00;"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="on-leave">0</h3>
+                        <p>En congé cette semaine</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fce4ec;">
+                        <i class="fas fa-exclamation-circle" style="color: #c2185b;"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="open-requests">0</h3>
+                        <p>Demandes en attente</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Cards Grid -->
+            <div class="action-grid">
+                <!-- Ajouter un employé -->
+                <div class="action-card card-primary">
+                    <div class="card-header">
+                        <h3><i class="fas fa-user-plus"></i> Nouvel employé</h3>
+                        <p>Enregistrez un nouveau membre du personnel</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="nom">Nom complet *</label>
+                            <input type="text" id="nom" placeholder="Ex: Dr. Jean Martin">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="age">Âge *</label>
+                                <input type="number" id="age" placeholder="25" min="18" max="70">
+                            </div>
+                            <div class="form-group">
+                                <label for="salaire">Salaire net (RWF) *</label>
+                                <input type="number" id="salaire" placeholder="2500" min="0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="poste">Poste *</label>
+                            <select id="poste">
+                                <option value="">-- Sélectionner un poste --</option>
+                                <option value="Médecin">Médecin</option>
+                                <option value="Infirmier">Infirmier(ère)</option>
+                                <option value="Secrétaire">Secrétaire médical(e)</option>
+                                <option value="Aide-soignant">Aide-soignant(e)</option>
+                                <option value="Administratif">Personnel administratif</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service</label>
+                            <select id="service">
+                                <option value="">-- Sélectionner un service --</option>
+                                <option value="Urgences">Urgences</option>
+                                <option value="Chirurgie">Chirurgie</option>
+                                <option value="Pédiatrie">Pédiatrie</option>
+                                <option value="Cardiologie">Cardiologie</option>
+                                <option value="Administration">Administration</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="enregEmploye()" id="btn-add-employee">
+                            <i class="fas fa-save"></i> Enregistrer l'employé
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Définir horaire -->
+                <!-- Remplacer la carte "Définir horaire détaillé" par : -->
+<div class="action-card">
+    <div class="card-header">
+        <h3><i class="fas fa-clock"></i> Définir horaire détaillé</h3>
+        <p>Sélectionnez un jour puis définissez les heures</p>
+    </div>
+    <div class="card-body">
+        <div class="form-group">
+            <label for="nomHoraire">Sélectionner l'employé *</label>
+            <select id="nomHoraire" onchange="loadEmployeeSchedule()">
+                <option value="">-- Choisir un employé --</option>
+            </select>
+        </div>
+        
+        <!-- Sélection des jours -->
+        <div class="form-group">
+            <label>Sélectionner les jours *</label>
+            <div class="days-selection-grid" id="days-selection-grid">
+                <!-- Jours injectés par JS -->
+            </div>
+        </div>
+        
+        <!-- Éditeur d'heures (caché par défaut) -->
+        <div class="hours-editor" id="hours-editor" style="display: none;">
+            <div class="hours-editor-header">
+                <h4><i class="fas fa-edit"></i> Définir les heures pour :</h4>
+                <div id="selected-days-list"></div>
+            </div>
+            
+            <!-- Configuration par défaut pour tous les jours sélectionnés -->
+            <div class="default-hours-config">
+                <div class="form-group">
+                    <label>Heures par défaut pour tous les jours sélectionnés</label>
+                    <div class="default-time-inputs">
+                        <div class="time-input-group">
+                            <label>De</label>
+                            <input type="time" id="default-start-time" value="08:00">
+                        </div>
+                        <div class="time-input-group">
+                            <label>À</label>
+                            <input type="time" id="default-end-time" value="17:00">
+                        </div>
+                        <button class="btn btn-sm" onclick="applyDefaultHours()">
+                            <i class="fas fa-check"></i> Appliquer à tous
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Éditeur par jour -->
+            <div class="day-hours-container" id="day-hours-container">
+                <!-- Les éditeurs par jour seront ajoutés ici dynamiquement -->
+            </div>
+            
+            <!-- Résumé -->
+            <div class="hours-summary" id="hours-summary">
+                <div class="summary-item">
+                    <span>Jours sélectionnés :</span>
+                    <strong id="selected-days-count">0</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Heures totales :</span>
+                    <strong id="total-hours-display">0h 00min</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Heures par jour :</span>
+                    <strong id="hours-per-day">0h 00min</strong>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn btn-secondary" onclick="saveDetailedSchedule()" id="btn-save-schedule" style="display: none;">
+            <i class="fas fa-calendar-alt"></i> Sauvegarder l'horaire
+        </button>
+        
+        <!-- Bouton pour réinitialiser -->
+        <button class="btn btn-outline" onclick="resetScheduleForm()" style="margin-top: 1rem;">
+            <i class="fas fa-redo"></i> Réinitialiser
+        </button>
+    </div>
+</div>
+                <!-- Demande de congé -->
+                <div class="action-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-umbrella-beach"></i> Demande de congé</h3>
+                        <p>Gérer les absences du personnel</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="nomConge">Employé *</label>
+                            <select id="nomConge">
+                                <option value="">-- Choisir un employé --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="jourConge">Jour de congé *</label>
+                            <select id="jourConge">
+                                <option value="">-- Sélectionner un jour --</option>
+                                <option value="Lundi">Lundi</option>
+                                <option value="Mardi">Mardi</option>
+                                <option value="Mercredi">Mercredi</option>
+                                <option value="Jeudi">Jeudi</option>
+                                <option value="Vendredi">Vendredi</option>
+                                <option value="Samedi">Samedi</option>
+                                <option value="Dimanche">Dimanche</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="typeConge">Type de congé</label>
+                            <select id="typeConge">
+                                <option value="Congé annuel">Congé annuel</option>
+                                <option value="Maladie">Maladie</option>
+                                <option value="Formation">Formation</option>
+                                <option value="Personnel">Personnel</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-warning" onclick="demanderConge()" id="btn-add-leave">
+                            <i class="fas fa-paper-plane"></i> Soumettre la demande
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Vérifier employés -->
+                <div class="action-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-search"></i> Vérification planning</h3>
+                        <p>Qui travaille aujourd'hui ?</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="jourTravail">Jour à vérifier *</label>
+                            <select id="jourTravail">
+                                <option value="">-- Choisir un jour --</option>
+                                <option value="Lundi">Lundi</option>
+                                <option value="Mardi">Mardi</option>
+                                <option value="Mercredi">Mercredi</option>
+                                <option value="Jeudi">Jeudi</option>
+                                <option value="Vendredi">Vendredi</option>
+                                <option value="Samedi">Samedi</option>
+                                <option value="Dimanche">Dimanche</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-info" onclick="verEmpTravail()" id="btn-check-schedule">
+                            <i class="fas fa-user-check"></i> Vérifier les présences
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Consulter salaire -->
+                <div class="action-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-money-bill-wave"></i> Consultation salaire (RWF)</h3>
+                        <p>Visualiser la rémunération</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="nomSalaire">Employé *</label>
+                            <select id="nomSalaire">
+                                <option value="">-- Choisir un employé --</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-success" onclick="calcSalaire()" id="btn-check-salary">
+                            <i class="fas fa-chart-line"></i> Afficher le salaire
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Liste des employés -->
+                <div class="action-card card-full">
+                    <div class="card-header">
+                        <h3><i class="fas fa-list"></i> Liste du personnel</h3>
+                        <p>Tous les employés enregistrés</p>
+                        <div class="card-actions">
+                            <button class="btn-icon" onclick="refreshEmployees()" title="Actualiser">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table id="employees-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nom</th>
+                                        <th>Âge</th>
+                                        <th>Poste</th>
+                                        <th>Salaire net(RWF)</th>
+                                        <th>Jours de travail</th>
+                                        <th>Congés</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="employees-list">
+                                    <!-- Rempli par JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Résultats & Notifications -->
+            <div class="result-section">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3><i class="fas fa-info-circle"></i> Résultats & Notifications</h3>
+                        <div class="result-actions">
+                            <button class="btn-clear" onclick="clearOutput()">
+                                <i class="fas fa-trash-alt"></i> Effacer
+                            </button>
+                            <button class="btn-clear" onclick="clearActivityLog()">
+                                <i class="fas fa-history"></i> Effacer journal
+                            </button>
+                        </div>
+                    </div>
+                    <div class="result-body">
+                        <div id="output" class="output-message">
+                            <div class="welcome-message">
+                                <i class="fas fa-heartbeat"></i>
+                                <h3>Bienvenue sur RHospital Pro</h3>
+                                <p>Sélectionnez une action pour commencer. Votre système de gestion RH médicale est prêt à l'emploi.</p>
+                            </div>
+                        </div>
+                        <div class="activity-log">
+                            <h4>Journal d'activité <span class="log-count" id="log-count">0</span></h4>
+                            <ul id="activity-log">
+                                <!-- Rempli par JavaScript -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
